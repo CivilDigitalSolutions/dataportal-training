@@ -16,8 +16,7 @@ export function GuidePage() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // Clipboard can be blocked; fall back to a prompt the officer can copy from.
-      window.prompt('Copy your decision log:', text);
+      window.prompt('Copy your log:', text);
     }
   };
 
@@ -25,18 +24,16 @@ export function GuidePage() {
     <main className="page">
       <header className="page-head">
         <h1>Guide me</h1>
-        <p className="muted">
-          Answer a few questions about the data you want, and we’ll tell you which route applies. Nothing you enter here is saved or sent anywhere.
-        </p>
+        <p className="muted">Answer a few questions. Nothing is saved.</p>
       </header>
 
       {answers.length === 0 && (
         <div className="card">
           <label htmlFor="ctx">
-            What data do you want? <span className="muted">(optional, for your decision log)</span>
+            Data wanted <span className="muted">(optional)</span>
           </label>
-          <input id="ctx" value={context} onChange={(e) => setContext(e.target.value)} placeholder="For example: subscriber details for a mobile number" />
-          <p className="small muted">Don’t enter names or other personal details.</p>
+          <input id="ctx" value={context} onChange={(e) => setContext(e.target.value)} placeholder="For example: subscriber details for a number" />
+          <p className="small muted">No names or personal details.</p>
         </div>
       )}
 
@@ -54,7 +51,7 @@ export function GuidePage() {
         <>
           <OutcomeCard o={n} />
           <div className="actions">
-            <button onClick={copy}>{copied ? 'Copied ✓' : 'Copy decision log'}</button>
+            <button onClick={copy}>{copied ? 'Copied ✓' : 'Copy log'}</button>
             <button className="secondary" onClick={() => setAnswers(answers.slice(0, -1))}>
               ← Back
             </button>
@@ -62,7 +59,6 @@ export function GuidePage() {
               Start again
             </button>
           </div>
-          <p className="small muted">This is a training aid. Confirm the route with your SPoC or supervisor before acting.</p>
         </>
       )}
     </main>

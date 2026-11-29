@@ -23,8 +23,8 @@ function useRoute() {
 
 const NAV = [
   { href: '#/', label: 'Home', icon: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', match: (r: string) => r === '/' },
-  { href: '#/scenarios', label: 'Scenarios', icon: 'M4 4h16v4H4zM4 10h16v4H4zM4 16h10v4H4z', match: (r: string) => r.startsWith('/scenarios') || r === '/random' },
-  { href: '#/guide', label: 'Guide me', icon: 'M12 3v6M12 9c0 3-6 3-6 7v4M12 9c0 3 6 3 6 7v4', match: (r: string) => r === '/guide' },
+  { href: '#/scenarios', label: 'Cases', icon: 'M4 4h16v4H4zM4 10h16v4H4zM4 16h10v4H4z', match: (r: string) => r.startsWith('/scenarios') || r === '/random' },
+  { href: '#/guide', label: 'Guide', icon: 'M12 3v6M12 9c0 3-6 3-6 7v4M12 9c0 3 6 3 6 7v4', match: (r: string) => r === '/guide' },
   { href: '#/progress', label: 'Progress', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2', match: (r: string) => r === '/progress' },
   { href: '#/reference', label: 'Reference', icon: 'M5 3h11l3 3v15H5zM9 9h6M9 13h6M9 17h4', match: (r: string) => r === '/reference' },
 ];
@@ -91,10 +91,7 @@ export function App() {
       </header>
       {page}
       <footer className="footer">
-        <p>
-          Draft training aid for DataPortal. Not legal advice. All scenarios, people and companies are fictional. Confirm the route with your SPoC or supervisor before
-          acting.
-        </p>
+        <p>Draft training aid. Not legal advice. All cases are fictional.</p>
       </footer>
       {/* On phones the same links sit in a bottom tab bar, within thumb reach. */}
       <nav aria-label="Main" className="tab-bar">

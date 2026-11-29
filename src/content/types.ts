@@ -1,10 +1,12 @@
-/** The route a decision ends on. DPA and IPA mirror DataPortal's two routes; the rest are "neither". */
+/** The route a decision ends on. */
 export type Route = 'DPA' | 'IPA' | 'CONTENT' | 'SPLIT' | 'NOT_A_REQUEST' | 'OTHER_BASIS' | 'NO_BASIS' | 'ADVICE';
+
+/** What the officer picks when asked "Which route?". */
+export type Choice = 'DPA' | 'IPA' | 'NEITHER' | 'ADVICE';
 
 export interface Option {
   id: string;
   label: string;
-  /** Examples shown under the option. */
   hint?: string;
   next: string;
 }
@@ -12,12 +14,11 @@ export interface Option {
 export interface QuestionNode {
   kind: 'question';
   id: string;
-  /** Short label used in the decision log and breadcrumbs. */
+  /** Short label used in the answer trail. */
   short: string;
   prompt: string;
-  /** Plain-English guidance, shown behind "Help me decide". */
+  /** One or two short lines, shown behind "Help". */
   help?: string[];
-  /** Statutory references for this question. */
   refs?: string[];
   options: Option[];
 }
@@ -28,38 +29,30 @@ export interface OutcomeNode {
   route: Route;
   title: string;
   summary: string;
-  /** What the officer should do next. */
   steps: string[];
-  /** How this maps onto DataPortal, if at all. */
   inDataPortal?: string;
-  /** Things that commonly go wrong at this outcome. */
   pitfalls?: string[];
   refs?: string[];
 }
 
 export type TreeNode = QuestionNode | OutcomeNode;
 
-export interface ScenarioStep {
-  /** The option the model answer picks at this node. */
-  option: string;
-  /** Why, in the context of this scenario. */
-  why: string;
-}
-
 export interface Scenario {
   id: string;
   title: string;
   difficulty: 'Foundation' | 'Intermediate' | 'Advanced';
-  /** The situation, as the officer would meet it. */
+  /** The case, in a sentence or two. Fictional. */
   brief: string;
-  /** The specific data the officer wants. */
-  dataWanted: string;
-  /** Who holds it. Fictional companies only. */
-  holder: string;
-  tags: string[];
-  /** Model answer: the expected option at every node on the correct path, keyed by node id. */
-  path: Record<string, ScenarioStep>;
+  /** The data the officer wants. */
+  want: string;
+  /** Who holds it. */
+  from: string;
+  /**
+   * The model answer: the option picked at each question, walked from the root of the tree.
+   * For example 'company telecoms no yes entity'. `npm test` checks it ends at `expectedOutcome`.
+   */
+  path: string;
   expectedOutcome: string;
-  /** The one thing to remember from this scenario. */
+  /** The one thing to remember. */
   takeaway: string;
 }

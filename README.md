@@ -13,14 +13,16 @@ It also teaches the cases that are **neither**: content, material the person giv
 
 ## What's in it
 
-- **Scenarios.** 40 fictional enquiries at Foundation, Intermediate and Advanced level, covering every outcome in the tree. Many come in pairs that look alike but route differently, for example:
+- **Cases.** 40 fictional cases at Foundation, Intermediate and Advanced level. Read the case, then **choose the route**: DPA request, IPA application, Neither, or Ask my SPoC. You're marked straight away, with a one-line reason. Two folds open on every result:
+  - **How to work it out** shows the questions and the model answer.
+  - **What to do next** shows the steps for that outcome.
+
+  Many cases come in pairs that look alike but route differently, for example:
   - bank statements (DPA) vs online banking log-ins (IPA);
   - a hotel check-in card (DPA) vs hotel Wi-Fi logs (IPA);
   - marketplace purchases (DPA) vs who registered the seller account (IPA);
   - a taxi booked by phone (DPA) vs a hire car booked online (IPA, the Code of Practice's own example).
-  - **Practice mode** gives feedback at every step. After two wrong answers it shows the model answer and explains why.
-  - **Assessment mode** gives no hints and marks you at the end, showing each step against the model answer.
-- **Random loop.** Works through the scenarios in a random order, in practice or assessment mode, optionally filtered by level. Each scenario comes up once per round. After every round it reshuffles, and never repeats the last scenario first. A reload resumes where you left off.
+- **Random loop.** All cases in a random order, optionally by level. Each comes up once per round, then it reshuffles and never starts a round with the case just done. A reload resumes where you left off.
 - **Guide me.** Walks the same tree for a live enquiry, then gives a decision log the officer can copy into case notes. Nothing is saved.
 - **Progress.** Each officer's results are kept in their browser on that device only, and can be printed.
 - **Reference.** The questions in order, DPA vs IPA rules of thumb, and key terms with statutory references.
@@ -34,7 +36,7 @@ All content is plain data. You don't need to touch the UI to change it.
 |---|---|
 | `src/content/tree.ts` | The questions, the options and where each one leads, and the outcomes (what to do, the DataPortal mapping and pitfalls) |
 | `docs/research.md` | The legal research behind the content: DPA vs IPA comparison, sources, and open questions for sign-off |
-| `src/content/scenarios.ts` | Scenarios. `path` is the model answer: the expected option at each question, with a scenario-specific "why" |
+| `src/content/scenarios.ts` | The 40 cases. `path` is the model answer: the option picked at each question from the top of the tree, for example `company telecoms no yes entity` |
 | `src/content/glossary.ts` | Reference terms and rules of thumb |
 
 `npm test` checks the content. It fails if:
@@ -43,7 +45,8 @@ All content is plain data. You don't need to touch the UI to change it.
 - the tree loops,
 - an outcome has no scenario, or
 - a scenario's model answer doesn't reach its expected outcome, or
-- there aren't exactly 40 scenarios (update the test if you add or remove some).
+- there aren't exactly 40 scenarios (update the test if you add or remove some), or
+- wording goes over the short caps in the "short wording" tests. The training is meant to be quick to get through.
 
 Run it after every content change.
 

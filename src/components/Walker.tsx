@@ -61,7 +61,7 @@ export function QuestionCard({ q, step, onPick, ruledOut, disabled, children }: 
       {q.help && (
         <>
           <button className="link help-toggle" aria-expanded={help} onClick={() => setHelp(!help)}>
-            {help ? 'Hide help' : 'Help me decide'}
+            {help ? 'Hide help' : 'Help'}
           </button>
           {help && (
             <div className="help">
@@ -92,11 +92,11 @@ export function QuestionCard({ q, step, onPick, ruledOut, disabled, children }: 
 export function OutcomeCard({ o, title }: { o: OutcomeNode; title?: string }) {
   return (
     <section className={`card outcome outcome-${o.route.toLowerCase()}`} aria-labelledby={`o-${o.id}`}>
-      <p className="eyebrow">{title ?? 'Outcome'}</p>
+      {title !== '' && <p className="eyebrow">{title ?? 'Answer'}</p>}
       <RouteBadge route={o.route} />
       <h2 id={`o-${o.id}`}>{o.title}</h2>
       <p className="lead">{o.summary}</p>
-      <h3>What to do</h3>
+      <h3>Do this</h3>
       <ol className="steps">
         {o.steps.map((s) => (
           <li key={s}>{s}</li>
@@ -104,7 +104,7 @@ export function OutcomeCard({ o, title }: { o: OutcomeNode; title?: string }) {
       </ol>
       {o.inDataPortal && (
         <div className="dp-box">
-          <strong>In DataPortal</strong>
+          <strong>DataPortal</strong>
           <p>{o.inDataPortal}</p>
         </div>
       )}
