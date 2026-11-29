@@ -87,6 +87,8 @@ p { margin: 0.4rem 0; }
 }
 
 .banner { background: var(--surface-2); border-bottom: 1px solid var(--border); text-align: center; padding: 8px 16px; font-size: 0.9rem; }
+.banner.update { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.banner.update button { background: var(--surface); color: var(--text); }
 .banner.update button { margin-left: 8px; min-height: 32px; padding: 4px 12px; }
 
 /* Layout */

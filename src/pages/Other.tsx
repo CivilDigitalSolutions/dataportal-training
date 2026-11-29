@@ -45,7 +45,7 @@ export function HomePage() {
         <h2 style={{ marginTop: 0 }}>The one rule to remember</h2>
         <p>
           If a telecoms or postal operator holds the data and it is about its communications service (who, when, where or how), it is <strong>communications data</strong>.
-          Getting it without IPA authority is a criminal offence, even if the company is happy to help. <strong>Never use a DPA request for it.</strong>
+          Obtaining it without lawful authority is an offence, and a willing company doesn’t change that. Apply through your SPoC. <strong>Never use a DPA request for it.</strong>
         </p>
       </section>
     </main>

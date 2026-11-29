@@ -43,6 +43,11 @@ export function registerServiceWorker() {
         notify();
       }
       reg.addEventListener('updatefound', () => track(reg.installing));
+      // An installed app is rarely reloaded, so ask for a new version whenever it comes back
+      // to the foreground, and every hour while it stays open.
+      const check = () => reg.update().catch(() => {});
+      document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check());
+      setInterval(check, 60 * 60 * 1000);
       navigator.serviceWorker.addEventListener('controllerchange', () => {
         if (updating) {
           updating = false;

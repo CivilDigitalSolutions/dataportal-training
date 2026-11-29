@@ -82,13 +82,13 @@ export function App() {
             </button>
           )}
         </div>
+        {!pwa.online && <div className="banner">You’re offline. Everything in this app still works.</div>}
+        {pwa.updateReady && (
+          <div className="banner update" role="status">
+            A new version of the training is available. <button onClick={pwa.update}>Update now</button>
+          </div>
+        )}
       </header>
-      {!pwa.online && <div className="banner">You’re offline. Everything in this app still works.</div>}
-      {pwa.updateReady && (
-        <div className="banner update" role="status">
-          A new version of the training is available. <button onClick={pwa.update}>Update now</button>
-        </div>
-      )}
       {page}
       <footer className="footer">
         <p>
