@@ -56,9 +56,15 @@ npm run icons      # re-render PNG icons from public/icons/icon.svg (uses the pr
 
 ## Deploying
 
-`dist/` is a static site with relative paths and hash routing, so it can be served from any HTTPS host or subfolder, for example a force intranet, S3 + CloudFront in eu-west-2 alongside DataPortal, or GitHub Pages. Service workers need HTTPS (or `localhost`).
+**GitHub Pages (automatic).** Every push to `main` runs `.github/workflows/pages.yml`. It installs dependencies, typechecks, runs the content tests, builds, and publishes `dist/` to GitHub Pages. If the tests fail, nothing is published. You can also run it by hand from the Actions tab with **Run workflow**.
 
-The service worker (`sw/sw.template.js`) is generated at build time with every built file precached. Its cache name changes whenever the build changes, so officers get the new content after tapping **Update now**.
+One-off setup: in the repository, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
+
+The site is served at `https://<owner>.github.io/dataportal-training/`. Because the build uses relative paths and hash routing, it also works under a custom domain and needs no changes.
+
+**Elsewhere.** `dist/` is a static site, so it can also be served from any HTTPS host or subfolder, for example a force intranet, or S3 + CloudFront in eu-west-2 alongside DataPortal. Service workers need HTTPS (or `localhost`).
+
+The service worker (`sw/sw.template.js`) is generated at build time with every built file precached. Its cache name changes whenever the build changes, so officers who already have the app get a **Update now** prompt after each deploy.
 
 ## Privacy
 
