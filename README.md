@@ -1,0 +1,65 @@
+# DataPortal Training
+
+An installable, offline-capable training app (PWA) for investigators. It teaches the decision at the heart of [DataPortal](https://github.com/CivilDigitalSolutions/DataPortal-):
+
+| Route | When | Where |
+|---|---|---|
+| **DPA 2018 Schedule 2** | Personal data held by an organisation that isn't providing a communications service, or isn't about that service, needed for a crime or tax purpose you can justify | A Schedule 2 request in DataPortal |
+| **IPA 2016 communications data** | Entity or events data held by a telecoms or postal operator about its service | Your force's IPA platform (Optica, Cycomms, Charter) through your SPoC |
+
+It also teaches the cases that are **neither**: content, material the person gives you, threat to life with no crime suspected, civil matters, and requests that fail the necessity and proportionality test.
+
+> **Content status: draft.** The decision tree and scenarios are training material, not legal advice. Before use, the force's communications data SPoC lead and legal / information management must review them.
+
+## What's in it
+
+- **Scenarios.** 15 fictional enquiries at Foundation, Intermediate and Advanced level, for example shop CCTV, subscriber checks, cell site, ride-hailing trips versus in-app calls, hotel Wi-Fi, webmail content, parcel tracking, and a missing person.
+  - **Practice mode** gives feedback at every step. After two wrong answers it shows the model answer and explains why.
+  - **Assessment mode** gives no hints and marks you at the end, showing each step against the model answer.
+- **Guide me.** Walks the same tree for a live enquiry, then gives a decision log the officer can copy into case notes. Nothing is saved.
+- **Progress.** Each officer's results are kept in their browser on that device only, and can be printed.
+- **Reference.** The questions in order, DPA vs IPA rules of thumb, and key terms with statutory references.
+- **PWA.** It can be installed on phones and desktops and works fully offline after the first visit. When a new version is deployed, it shows "Update now". Light and dark themes, keyboard and screen reader friendly, and a bottom tab bar on phones.
+
+## Editing the training content
+
+All content is plain data. You don't need to touch the UI to change it.
+
+| File | What it holds |
+|---|---|
+| `src/content/tree.ts` | The questions, the options and where each one leads, and the outcomes (what to do, the DataPortal mapping and pitfalls) |
+| `src/content/scenarios.ts` | Scenarios. `path` is the model answer: the expected option at each question, with a scenario-specific "why" |
+| `src/content/glossary.ts` | Reference terms and rules of thumb |
+
+`npm test` checks the content. It fails if:
+- an option points nowhere,
+- a node is unreachable,
+- the tree loops,
+- an outcome has no scenario, or
+- a scenario's model answer doesn't reach its expected outcome.
+
+Run it after every content change.
+
+## Run it
+
+Needs Node 22+.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173 (no service worker in dev)
+npm test           # content and grading tests
+npm run typecheck
+npm run build      # static site in dist/, including the generated service worker
+npm run preview    # serve dist/ to test install and offline
+npm run icons      # re-render PNG icons from public/icons/icon.svg (uses the pre-installed Playwright)
+```
+
+## Deploying
+
+`dist/` is a static site with relative paths and hash routing, so it can be served from any HTTPS host or subfolder, for example a force intranet, S3 + CloudFront in eu-west-2 alongside DataPortal, or GitHub Pages. Service workers need HTTPS (or `localhost`).
+
+The service worker (`sw/sw.template.js`) is generated at build time with every built file precached. Its cache name changes whenever the build changes, so officers get the new content after tapping **Update now**.
+
+## Privacy
+
+There is no backend, no analytics and no network calls after load. Progress stays in the browser's local storage on that device. The Guide asks officers not to enter personal details.
