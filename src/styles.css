@@ -102,7 +102,6 @@ p { margin: 0.4rem 0; }
 .hero { padding: 8px 0 18px; }
 .hero h1 { font-size: 2rem; }
 .hero p { font-size: 1.05rem; max-width: 60ch; }
-.key-rule { border-left: 5px solid var(--ipa); }
 .footer { text-align: center; color: var(--text-2); font-size: 0.8rem; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); max-width: 760px; margin: 0 auto; }
 
 /* Controls */
@@ -137,13 +136,13 @@ input { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--
 .option.ruled-out { text-decoration: line-through; border-style: dashed; }
 .back { margin-top: 14px; }
 .mode-note { margin: 12px 0 0; }
-.feedback { margin-top: 12px; padding: 12px 14px; border-radius: 8px; border-left: 5px solid; }
+.feedback { margin-top: 12px; padding: 12px 14px; border-radius: 8px; border: 1px solid; }
 .feedback.ok { background: var(--ok-bg); border-color: var(--ok); }
 .feedback.bad { background: var(--bad-bg); border-color: var(--danger); }
 .feedback button { margin-top: 10px; }
 
 .trail { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-.trail li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; font-size: 0.85rem; }
+.trail li { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; font-size: 0.85rem; }
 
 /* Brief */
 .brief h1 { font-size: 1.4rem; }
@@ -156,15 +155,10 @@ input { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--
 .mode-pick span { font-weight: 400; font-size: 0.9rem; opacity: 0.9; }
 
 /* Outcome */
-.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--neutral-bg); color: var(--text); vertical-align: middle; }
+.badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--neutral-bg); color: var(--text); vertical-align: middle; }
 .badge.route-dpa { background: var(--dpa-bg); color: var(--dpa); }
 .badge.route-ipa { background: var(--ipa-bg); color: var(--ipa); }
-.outcome { border-top: 6px solid var(--text-2); }
 .outcome h2 { margin-top: 8px; }
-.outcome-dpa { border-top-color: var(--dpa); }
-.outcome-ipa { border-top-color: var(--ipa); }
-.outcome-content, .outcome-split { border-top-color: var(--warn); }
-.outcome-no_basis { border-top-color: var(--danger); }
 .lead { font-size: 1.05rem; }
 .steps { padding-left: 1.3rem; }
 .steps li { margin-bottom: 4px; }
@@ -172,7 +166,7 @@ input { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--
 .dp-box { background: var(--surface-2); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
 
 /* Results */
-.verdict { border-left: 6px solid; }
+.verdict { border: 1px solid; }
 .verdict.pass { border-color: var(--ok); background: var(--ok-bg); }
 .verdict.fail { border-color: var(--danger); background: var(--bad-bg); }
 .score { font-weight: 700; font-size: 1.1rem; }
@@ -181,11 +175,11 @@ input { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--
 .review .q { font-weight: 600; margin-bottom: 2px; }
 .review li.ok::marker { color: var(--ok); }
 .review li.bad::marker { color: var(--danger); }
-.takeaway { border-left: 5px solid var(--accent); background: var(--surface-2); padding: 10px 14px; border-radius: 0 8px 8px 0; }
+.takeaway { background: var(--surface-2); padding: 10px 14px; border-radius: 8px; }
 
 /* Scenario list */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.chip { background: var(--surface); color: var(--text); border-color: var(--border); min-height: 36px; padding: 4px 14px; font-weight: 500; border-radius: 999px; }
+.chip { background: var(--surface); color: var(--text); border-color: var(--border); min-height: 36px; padding: 4px 14px; font-weight: 500; border-radius: 8px; }
 .chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
 .scenario-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .scenario-card { display: block; text-decoration: none; color: inherit; height: 100%; margin: 0; }
@@ -200,7 +194,7 @@ input { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--
 .status-practised { background: var(--dpa-bg); color: var(--dpa); }
 .status-attempted { background: var(--bad-bg); color: var(--danger); }
 .status-new { color: var(--text-2); }
-.meter { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.meter { height: 8px; background: var(--surface-2); border-radius: 2px; overflow: hidden; margin-top: 10px; }
 .meter span { display: block; height: 100%; background: var(--ok); }
 
 /* Progress & reference */
