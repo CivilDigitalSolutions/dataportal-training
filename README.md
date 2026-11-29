@@ -9,13 +9,18 @@ An installable, offline-capable training app (PWA) for investigators. It teaches
 
 It also teaches the cases that are **neither**: content, material the person gives you, threat to life with no crime suspected, civil matters, and requests that fail the necessity and proportionality test.
 
-> **Content status: draft.** The decision tree and scenarios are training material, not legal advice. Before use, the force's communications data SPoC lead and legal / information management must review them.
+> **Content status: draft.** The decision tree and scenarios are training material, not legal advice. Before use, the force's communications data SPoC lead and legal / information management must review them. The research behind the content, with sources and open questions for reviewers, is in [docs/research.md](docs/research.md).
 
 ## What's in it
 
-- **Scenarios.** 15 fictional enquiries at Foundation, Intermediate and Advanced level, for example shop CCTV, subscriber checks, cell site, ride-hailing trips versus in-app calls, hotel Wi-Fi, webmail content, parcel tracking, and a missing person.
+- **Scenarios.** 40 fictional enquiries at Foundation, Intermediate and Advanced level, covering every outcome in the tree. Many come in pairs that look alike but route differently, for example:
+  - bank statements (DPA) vs online banking log-ins (IPA);
+  - a hotel check-in card (DPA) vs hotel Wi-Fi logs (IPA);
+  - marketplace purchases (DPA) vs who registered the seller account (IPA);
+  - a taxi booked by phone (DPA) vs a hire car booked online (IPA, the Code of Practice's own example).
   - **Practice mode** gives feedback at every step. After two wrong answers it shows the model answer and explains why.
   - **Assessment mode** gives no hints and marks you at the end, showing each step against the model answer.
+- **Random loop.** Works through the scenarios in a random order, in practice or assessment mode, optionally filtered by level. Each scenario comes up once per round. After every round it reshuffles, and never repeats the last scenario first. A reload resumes where you left off.
 - **Guide me.** Walks the same tree for a live enquiry, then gives a decision log the officer can copy into case notes. Nothing is saved.
 - **Progress.** Each officer's results are kept in their browser on that device only, and can be printed.
 - **Reference.** The questions in order, DPA vs IPA rules of thumb, and key terms with statutory references.
@@ -28,6 +33,7 @@ All content is plain data. You don't need to touch the UI to change it.
 | File | What it holds |
 |---|---|
 | `src/content/tree.ts` | The questions, the options and where each one leads, and the outcomes (what to do, the DataPortal mapping and pitfalls) |
+| `docs/research.md` | The legal research behind the content: DPA vs IPA comparison, sources, and open questions for sign-off |
 | `src/content/scenarios.ts` | Scenarios. `path` is the model answer: the expected option at each question, with a scenario-specific "why" |
 | `src/content/glossary.ts` | Reference terms and rules of thumb |
 
@@ -36,7 +42,8 @@ All content is plain data. You don't need to touch the UI to change it.
 - a node is unreachable,
 - the tree loops,
 - an outcome has no scenario, or
-- a scenario's model answer doesn't reach its expected outcome.
+- a scenario's model answer doesn't reach its expected outcome, or
+- there aren't exactly 40 scenarios (update the test if you add or remove some).
 
 Run it after every content change.
 

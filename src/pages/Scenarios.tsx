@@ -20,6 +20,13 @@ export function ScenariosPage() {
           {SCENARIOS.length} passed in assessment.
         </p>
       </header>
+      <a className="card loop-cta" href="#/random">
+        <div>
+          <h2>Random loop</h2>
+          <p className="muted small">Keep going through the scenarios in a random order. Reshuffles after every round.</p>
+        </div>
+        <span className="button">Start →</span>
+      </a>
       <div className="chips" role="group" aria-label="Filter by level">
         {LEVELS.map((l) => (
           <button key={l} className={`chip${l === level ? ' on' : ''}`} aria-pressed={l === level} onClick={() => setLevel(l)}>

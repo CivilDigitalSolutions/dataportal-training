@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { OutcomeCard, QuestionCard, RouteBadge, Trail } from '../components/Walker';
 import { SCENARIOS, SCENARIO_MAP } from '../content/scenarios';
 import type { Option, Scenario } from '../content/types';
 import { currentNode, grade, type Answer, type Grade } from '../engine';
 import { recordAttempt } from '../progress';
 
-type Mode = 'practice' | 'assessment';
+export type Mode = 'practice' | 'assessment';
 
 export function ScenarioRunPage({ id }: { id: string }) {
   const s = SCENARIO_MAP[id];
@@ -39,8 +39,17 @@ function Brief({ s }: { s: Scenario }) {
   );
 }
 
-function Run({ s }: { s: Scenario }) {
-  const [mode, setMode] = useState<Mode | null>(null);
+interface RunProps {
+  s: Scenario;
+  /** Skip the mode choice (used by the random loop, where the mode is chosen once). */
+  fixedMode?: Mode;
+  /** In the random loop: what "next" does, and a line saying where the officer is in the loop. */
+  onNext?: () => void;
+  status?: ReactNode;
+}
+
+export function Run({ s, fixedMode, onNext, status }: RunProps) {
+  const [mode, setMode] = useState<Mode | null>(fixedMode ?? null);
   const [answers, setAnswers] = useState<Answer[]>([]);
   // Practice mode: wrong picks at the current question, and the confirmation shown after a right one.
   const [ruledOut, setRuledOut] = useState<Set<string>>(new Set());
@@ -100,9 +109,11 @@ function Run({ s }: { s: Scenario }) {
   if (!mode) {
     return (
       <main className="page">
-        <a className="crumb" href="#/scenarios">
-          ← All scenarios
-        </a>
+        {status ?? (
+          <a className="crumb" href="#/scenarios">
+            ← All scenarios
+          </a>
+        )}
         <Brief s={s} />
         <div className="card">
           <h2 style={{ marginTop: 0 }}>How do you want to do this one?</h2>
@@ -124,9 +135,11 @@ function Run({ s }: { s: Scenario }) {
   if (result) {
     return (
       <main className="page">
-        <a className="crumb" href="#/scenarios">
-          ← All scenarios
-        </a>
+        {status ?? (
+          <a className="crumb" href="#/scenarios">
+            ← All scenarios
+          </a>
+        )}
         <section className={`card verdict ${result.correct ? 'pass' : 'fail'}`} aria-live="polite">
           <p className="eyebrow">{mode === 'practice' ? 'Practice' : 'Assessment'} result</p>
           <h1>{result.correct ? 'Correct route' : result.outcome.id === result.expected.id ? 'Right route, with some wrong turns' : 'Not the right route'}</h1>
@@ -166,10 +179,21 @@ function Run({ s }: { s: Scenario }) {
         <OutcomeCard o={result.expected} title="The correct outcome" />
 
         <div className="actions">
-          <button onClick={restart}>Try again</button>
-          <a className="button secondary" href={`#/scenarios/${nextScenario.id}`}>
-            Next scenario →
-          </a>
+          {onNext ? (
+            <>
+              <button onClick={onNext}>Next random scenario →</button>
+              <button className="secondary" onClick={restart}>
+                Try this one again
+              </button>
+            </>
+          ) : (
+            <>
+              <button onClick={restart}>Try again</button>
+              <a className="button secondary" href={`#/scenarios/${nextScenario.id}`}>
+                Next scenario →
+              </a>
+            </>
+          )}
         </div>
       </main>
     );
@@ -177,9 +201,11 @@ function Run({ s }: { s: Scenario }) {
 
   return (
     <main className="page">
-      <a className="crumb" href="#/scenarios">
-        ← All scenarios
-      </a>
+      {status ?? (
+        <a className="crumb" href="#/scenarios">
+          ← All scenarios
+        </a>
+      )}
       <Brief s={s} />
       <Trail answers={answers} />
       {n.kind === 'question' && (
@@ -195,6 +221,11 @@ function Run({ s }: { s: Scenario }) {
             </div>
           )}
           <p className="small muted mode-note">{mode === 'practice' ? 'Practice mode: feedback at every step.' : 'Assessment mode: you’ll be marked at the end.'}</p>
+          {onNext && (
+            <button className="secondary skip-btn" onClick={onNext}>
+              Skip this scenario →
+            </button>
+          )}
         </QuestionCard>
       )}
     </main>

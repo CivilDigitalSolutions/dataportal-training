@@ -28,6 +28,10 @@ export function HomePage() {
             {passed} of {SCENARIOS.length} passed
           </p>
         </a>
+        <a className="card tile" href="#/random">
+          <h2>Random loop</h2>
+          <p className="muted">All {SCENARIOS.length} scenarios in a random order, reshuffled after every round. Good for a quick ten minutes.</p>
+        </a>
         <a className="card tile" href="#/guide">
           <h2>Guide me through a real enquiry</h2>
           <p className="muted">Answer the same questions about data you need now, and get a decision log to paste into your notes.</p>

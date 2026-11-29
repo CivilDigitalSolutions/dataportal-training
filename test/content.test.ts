@@ -29,16 +29,21 @@ describe('decision tree', () => {
     expect(NODES.map((n) => n.id).filter((id) => !reached.has(id))).toEqual([]);
   });
 
-  it('every outcome is used by at least one scenario, except the advice fallback', () => {
+  it('every outcome is the answer to at least one scenario', () => {
     const used = new Set(SCENARIOS.map((s) => s.expectedOutcome));
-    const unused = NODES.filter((n) => n.kind === 'outcome' && !used.has(n.id)).map((n) => n.id);
-    expect(unused.filter((id) => !['o_advice', 'o_ipa_icr'].includes(id))).toEqual([]);
+    expect(NODES.filter((n) => n.kind === 'outcome' && !used.has(n.id)).map((n) => n.id)).toEqual([]);
   });
 });
 
 describe('scenarios', () => {
-  it('have unique ids', () => {
+  it('have unique ids, and there are 40 of them', () => {
     expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
+    expect(SCENARIOS.length).toBe(40);
+  });
+
+  it('have unique titles and complete text', () => {
+    expect(new Set(SCENARIOS.map((s) => s.title)).size).toBe(SCENARIOS.length);
+    for (const s of SCENARIOS) for (const k of ['brief', 'dataWanted', 'holder', 'takeaway'] as const) expect(s[k].length, `${s.id}.${k}`).toBeGreaterThan(10);
   });
 
   for (const s of SCENARIOS) {
@@ -79,5 +84,28 @@ describe('grading', () => {
     const log = decisionLog([{ nodeId: 'q_source', optionId: 'person' }], 'Screenshots');
     expect(log).toContain('Data sought: Screenshots');
     expect(log).toContain('Outcome: Not a request to a company');
+  });
+});
+
+import { nextRound, shuffle } from '../src/shuffle';
+
+describe('random loop', () => {
+  // Small deterministic generator so the tests are repeatable.
+  const seeded = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  it('shuffle keeps every item exactly once', () => {
+    const ids = SCENARIOS.map((s) => s.id);
+    const out = shuffle(ids, seeded(7));
+    expect(out).toHaveLength(ids.length);
+    expect([...out].sort()).toEqual([...ids].sort());
+  });
+
+  it('a new round never starts with the scenario just finished', () => {
+    const ids = SCENARIOS.map((s) => s.id);
+    for (let seed = 1; seed < 200; seed++) {
+      const rand = seeded(seed);
+      const last = ids[seed % ids.length];
+      expect(nextRound(ids, last, rand)[0]).not.toBe(last);
+    }
   });
 });

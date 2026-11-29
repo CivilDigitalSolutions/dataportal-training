@@ -53,8 +53,24 @@ export const GLOSSARY: { term: string; meaning: string; ref?: string }[] = [
   {
     term: 'Section 11 offence',
     meaning:
-      'It is an offence for a person in a public authority to knowingly or recklessly obtain communications data from a telecoms or postal operator without lawful authority. This is why you must never use a DPA request for communications data, even if the company is happy to help.',
-    ref: 'IPA 2016 s.11',
+      'It is an offence for a person in a public authority to knowingly or recklessly obtain communications data from a telecoms or postal operator without lawful authority. Since October 2024, s.11(3A) lists examples of lawful authority, such as a Part 3 authorisation, a court order or published data. The Government said this creates no new route round Part 3. For an investigation, apply through your SPoC and never use a DPA request.',
+    ref: 'IPA 2016 s.11, s.11(3A)',
+  },
+  {
+    term: 'Relevant subscriber data',
+    meaning:
+      'Information a person gives to start or keep up access to a service, such as name, address and email typed into an online registration or booking form. It is entity data. The Code’s example is the driver’s details on a hire car firm’s online booking form.',
+    ref: 'IPA 2016 s.261(5A)',
+  },
+  {
+    term: 'Designated senior officer (DSO)',
+    meaning: 'A senior officer in your force who can authorise communications data requests in urgent cases, such as an immediate threat to life. The DSO must consult a SPoC first.',
+    ref: 'IPA 2016 s.61A',
+  },
+  {
+    term: 'Overseas production order (OPO)',
+    meaning: 'A UK court order requiring an overseas provider to produce electronic data, including content. Under the UK–US Data Access Agreement it can be used with US providers for serious crime.',
+    ref: 'Crime (Overseas Production Orders) Act 2019',
   },
   {
     term: 'SPoC',
@@ -82,9 +98,10 @@ export const GLOSSARY: { term: string; meaning: string; ref?: string }[] = [
 
 /** Quick rules of thumb for the Reference page. */
 export const RULES_OF_THUMB: { dpa: string; ipa: string }[] = [
-  { dpa: 'Shop, bank, gym, utility or car hire records', ipa: 'Phone, broadband, email or messaging account details' },
+  { dpa: 'Bank statements and card transactions', ipa: 'Online banking log-in times and IP addresses' },
   { dpa: 'CCTV, including CCTV in a phone shop', ipa: 'Call and text records, cell site location' },
-  { dpa: 'Hotel guest register', ipa: 'Hotel guest Wi-Fi logs' },
-  { dpa: 'Ride-hailing trip history', ipa: 'Ride-hailing in-app call and message records' },
-  { dpa: 'Online shop order and delivery address', ipa: 'Parcel tracking held by a postal operator' },
+  { dpa: 'Items bought and payment for goods on an online marketplace', ipa: 'Name, email and IP addresses used to register or log in to the marketplace' },
+  { dpa: 'Hotel check-in card completed at reception', ipa: 'Hotel guest Wi-Fi logs, and details typed into an online booking form' },
+  { dpa: 'Gym swipe-card visits at the front desk', ipa: 'Phone, broadband, email or messaging account details, including billing for the service' },
+  { dpa: 'A car’s service history at a garage', ipa: 'Location of a connected car derived from its built-in SIM' },
 ];

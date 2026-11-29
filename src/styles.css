@@ -165,6 +165,13 @@ input { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--
 .pitfalls { padding-left: 1.3rem; }
 .dp-box { background: var(--surface-2); border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
 
+/* Random loop */
+.loop-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; margin-bottom: 12px; font-size: 0.9rem; }
+.loop-cta { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+.loop-cta:hover { border-color: var(--accent); }
+.loop-cta h2 { margin: 0 0 2px; color: var(--accent); }
+.skip-btn { margin-top: 12px; }
+
 /* Results */
 .verdict { border: 1px solid; }
 .verdict.pass { border-color: var(--ok); background: var(--ok-bg); }
